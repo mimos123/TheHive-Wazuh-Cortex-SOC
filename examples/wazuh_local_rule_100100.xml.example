@@ -1,0 +1,12 @@
+<!-- Educational excerpt reconstructed from the student's final report.
+     NOT a verified drop-in rule. Test with wazuh-logtest in an isolated environment.
+     WARNING: same_location does not guarantee the same username. -->
+<group name="local,privilege-monitoring,">
+  <rule id="100100" level="12" timeframe="300">
+    <if_sid>2961</if_sid>
+    <if_matched_sid>5902</if_matched_sid>
+    <same_location />
+    <description>Potential privileged account change following local user creation</description>
+    <group>account_changed,privilege_escalation,</group>
+  </rule>
+</group>

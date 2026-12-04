@@ -1,0 +1,17 @@
+{
+  "id": "synthetic-priv-0002",
+  "timestamp": "2026-11-30T22:20:38Z",
+  "rule": {
+    "id": "100100",
+    "level": 12,
+    "description": "Account creation followed by privileged group change"
+  },
+  "agent": {
+    "id": "001",
+    "name": "srv-db01"
+  },
+  "data": {
+    "dstuser": "svc-backup"
+  },
+  "full_log": "Synthetic example: new local user subsequently added to sudo"
+}

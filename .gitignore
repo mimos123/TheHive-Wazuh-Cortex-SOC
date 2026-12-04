@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Local secrets and data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*.json
+*.log
+*.sqlite3
+*.db
+captures/
+raw-logs/
+raw-evidence/
+datasets/
+private/
+secrets/
+runtime/
+artifacts/
+volumes/
+*.pcap
+*.pcapng
+*.zip
+*.tar*
+.coverage
+htmlcov/
+coverage.xml
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,4 @@
+# Tested direct development dependencies; runtime remains standard-library only.
+pytest==8.3.5
+black==25.1.0
+pyflakes==3.2.0
