@@ -1,6 +1,6 @@
 # New Docker SOC lab: deployment plan
 
-This is a **new lab**, separate from the original academic environment. It has not yet been deployed or integration-tested. The original Compose configuration, Wazuh-to-TheHive connector and response scripts are not available.
+This is a **new lab plan**, separate from the original academic environment. It has not yet been deployed or integration-tested. The original Compose configuration, Wazuh-to-TheHive connector and response scripts were subsequently supplied for local review; they are not redistributed. See the [original stack review](lab-reproduction.md).
 
 ## Recommended starting points
 

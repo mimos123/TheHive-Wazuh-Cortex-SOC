@@ -23,4 +23,4 @@ Original severity mapping, timestamp conversion, missing fields, IP extraction a
 
 ## Boundaries
 
-No detection accuracy, load testing, live rule evaluation, API compatibility, container deployment, Cortex execution or response/rollback is established by these tests. No screenshots or production metrics were generated. There is no Docker manifest to validate.
+No detection accuracy, load testing, live rule evaluation, API compatibility, container deployment, Cortex execution or response/rollback is established by these tests. No screenshots or production metrics were generated. A subsequently supplied original Compose file passed `docker compose config --quiet` with its example environment file; this checks configuration syntax and interpolation only, not images, startup or integration.

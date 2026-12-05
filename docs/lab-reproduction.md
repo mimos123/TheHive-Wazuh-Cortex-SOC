@@ -1,34 +1,35 @@
-# Reproduction guide
+# Original lab configuration and reproduction
 
-## Verified scope: offline Python utility
+## Scope and provenance
 
-Use the exact runtime and development commands in the [README](../README.md). Runtime requires Python 3.10+ only. The two example JSON documents are synthetic and need no service credentials.
+The original `tp5-lab.zip` was supplied by the project owner after the initial audit. It contains the original Compose file, Wazuh configuration and rules, TheHive connector, Cortex responder and endpoint scripts. A local copy is kept under the ignored `private/tp5-lab/` directory; the instructor-provided archive is not redistributed. The original ZIP remains unchanged.
 
-For repeatable development, create a virtual environment and install `requirements-dev.txt`. Direct tool versions are pinned; transitive dependencies are resolved by pip, so this is not a complete cross-platform lock file. Run `pip check`, pytest, Black and Pyflakes before publishing changes.
+## What the archive configures
 
-## Original SOC stack: unavailable
+- Wazuh manager, indexer and dashboard 4.14.9, plus a certificate generator.
+- TheHive 5.8.1, Cortex 4.1.0, Elasticsearch 8.19.23 and Mailpit.
+- Two Ubuntu endpoint images; the Dockerfile says Wazuh agents must be installed separately during the lab.
+- A custom Wazuh-to-TheHive integration that sends alerts to TheHive, and a Cortex responder that requests a Wazuh firewall response.
+- A custom privilege-change rule and a tuning rule for duplicate SSH alerts.
 
-There are **no Docker Compose manifests, Dockerfiles or deployment scripts** in the supplied project. Docker Compose v5.1.4 was found on the review machine; no `docker compose config` or live deployment validation could be performed because there is no manifest. Daemon health and service availability are not claimed.
+The supplied rule excerpt was checked against the original local rule. It does not enforce the same username or explicitly match the `sudo` group. The connector includes raw log content in its alert description and logs parts of unsuccessful API responses. Its stable source reference is not proof of successful deduplication or delivery.
 
-The original notes mention an instructor-provided `tp5-lab.zip`; it is not in this project's extracted source. A different lab archive must not be substituted without verifying its provenance and compatibility.
+## Validation and security findings
 
-To reproduce the full environment:
+`docker compose --env-file .env.example config --quiet` passed against the supplied Compose file. This validates Compose syntax and variable interpolation only. The Docker engine denied access to the review session, so image pulls, startup, health, endpoint enrollment, live forwarding, analyzer execution and rollback were not tested.
 
-1. Obtain authorized original sources, or build and label a separate independent stack from official documentation.
-2. Record exact image versions/digests, service dependencies, storage, certificates and required resources.
-3. Keep credentials outside Git, restrict networking and use disposable endpoints.
-4. Verify agent registration, log ingestion, timestamps and decoder fields.
-5. Run positive and negative rule tests, including unrelated users and hosts.
-6. Validate delivery to a dedicated TheHive test organization, including reference collisions, errors and retries.
-7. Validate Cortex analyzer execution without disclosing private observables.
-8. Record analyst approval, scoped containment, rollback and post-rollback health.
-9. Publish only sanitized evidence with permission.
+The supplied configuration is intended for an isolated training lab, not production. It includes fixed training credentials and a fixed application secret; Elasticsearch security is disabled; Cortex runs privileged with Docker-in-Docker; an endpoint has `NET_ADMIN`; and the responder disables TLS certificate verification. The container network has fixed addresses. The upstream lab scripts also perform account and firewall operations. Do not run it against production or expose it to untrusted networks.
 
-## Upstream references
+Before reuse, generate unique credentials and application secrets, review every default including account and service credentials, use verified TLS, review container privileges and network isolation, and configure the connector using a dedicated limited-permission account. Treat any embedded passwords and example hashes as public training defaults rather than secrets suitable for reuse. These security changes have **not** been implemented or tested in the original archive.
 
-These current guides are starting points, not proof of compatibility with the reported historical versions:
+## Local inspection
 
-- [Wazuh Docker deployment](https://documentation.wazuh.com/current/deployment-options/docker/index.html)
-- [Wazuh rule syntax](https://documentation.wazuh.com/current/user-manual/ruleset/ruleset-xml-syntax/rules.html)
-- [TheHive documentation](https://docs.strangebee.com/thehive/)
-- [Cortex documentation](https://docs.strangebee.com/cortex/)
+With an authorized local copy of the original archive, inspect it in a disposable environment. For configuration validation only, after extracting the original files and entering the extracted directory:
+
+```bash
+docker compose --env-file .env.example config --quiet
+```
+
+The command does not deploy the stack. Before attempting startup, review and replace the defaults and resolve the risks above. The archive alone does not document every account initialization, agent enrollment or analyzer setup step, so working end-to-end reproduction still requires live validation. Do not commit the original archive, private copy, generated `.env`, certificates, runtime volumes or raw logs.
+
+The [separate new lab plan](docker-lab.md) links to vendor-supported starting points. It is not a replacement for the original source and has not been deployed.

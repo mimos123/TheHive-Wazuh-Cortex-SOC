@@ -50,7 +50,7 @@ Read the [case studies and investigation workflow](docs/case-studies.md) and [ru
 | Wazuh 4.14.9 | Endpoint monitoring, SIEM, correlation | Version reported by the project owner and supplied notes |
 | TheHive 5.8.1 | Alert and case management | Reported academic environment |
 | Cortex 4.1.0 | Observable analysis | Reported academic environment; final analyzer output absent |
-| Elasticsearch, Docker Compose, Ubuntu | Supporting lab infrastructure | Mentioned in the original description; exact topology/images not supplied |
+| Elasticsearch, Docker Compose, Ubuntu | Supporting lab infrastructure | Original lab configuration reviewed locally; not redistributed |
 | Python 3.10+, pytest, Black, Pyflakes | Offline preview and quality checks | Executable portfolio improvement; runtime uses only the standard library |
 
 The original instructor materials are not redistributed. The supplied ZIP and extracted source remain preserved outside the publication directory. See the [initial audit](docs/audit.md) and [evidence boundaries](docs/evidence-and-limitations.md).
@@ -122,7 +122,7 @@ No genuine screenshots were supplied in the extracted project. None are fabricat
 
 ## Deployment limitations and next steps
 
-The original Compose files, application configuration, integration scripts, analyzer packages, version locks and raw incident evidence are missing. **This repository cannot yet deploy the full Wazuh–TheHive–Cortex stack.** A [new Docker lab deployment plan](docs/docker-lab.md) identifies official upstream stacks, prerequisites and integration work; it has not been deployed or validated. See also the [reproduction plan](docs/lab-reproduction.md).
+The original lab archive was supplied after the initial audit. Its Compose file, connector and responder were inspected locally; the archive is not redistributed. Compose syntax validation passed, but live startup and integration remain unverified. The archive contains lab credentials and an insecure training configuration, so it needs changes before safe reuse. **This repository does not deploy the full SOC stack.** See the [original stack review and reproduction guide](docs/lab-reproduction.md) and the separate [new lab plan](docs/docker-lab.md).
 
 Lessons from the work: an alert is not a confirmed incident; correlation must bind the same identity and asset; enrichment depends on runner health; containment needs authorization and rollback evidence.
 

@@ -2,7 +2,7 @@
 
 ## Provenance
 
-The available source is an 16-file portfolio ZIP and the project owner's description. Its documentation refers to a student report and screenshots; those original artifacts are **not included in the extracted project and were not independently inspected during this modernization**.
+The initial source was a 16-file portfolio ZIP and the project owner's description. The owner subsequently supplied the original lab configuration archive for local inspection. The student report and screenshots are **not included and were not independently inspected**.
 
 | Claim | Available support | Public claim boundary |
 | --- | --- | --- |
@@ -28,4 +28,4 @@ No actual screenshots are available in this repository. A later evidence update 
 
 ## Missing components
 
-Original Compose and Dockerfiles, configuration and image locks, Wazuh-to-TheHive code, raw source events, analyzer definitions/reports, responder code and rollback proof. No live systems were called by the Python utility. The rule example is educational, not a tested drop-in deployment artifact.
+The original Compose, connector, endpoint scripts and responder were supplied locally after the initial audit but are not redistributed. Image digests, raw source events, analyzer reports and rollback proof remain unavailable. No live systems were called by the Python utility. The rule example is educational, not a tested drop-in deployment artifact.

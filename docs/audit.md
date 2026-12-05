@@ -23,6 +23,8 @@ The original ZIP and extracted directory are preserved unchanged in the owner's 
 
 ## What the review does not establish
 
+**Later update:** The owner subsequently supplied the original TP5 lab archive. Its Compose file, connector and responder were reviewed locally; see [lab reproduction](lab-reproduction.md). The baseline table records what was available at the time of the initial audit.
+
 The original incident counts, versions, screenshot descriptions, Cortex success and firewall rollback were not reproduced. Passing Python tests demonstrate local data transformation only. XML well-formedness does not validate a Wazuh rule.
 
 The repository was absent at the specified GitHub URL during the initial authenticated check. Shell Git could not reach GitHub; publication may use the authenticated GitHub UI, with remote content verified afterward.
