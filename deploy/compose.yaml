@@ -1,0 +1,21 @@
+name: soc-lab-endpoints
+
+# Independent, incomplete foundation. See README before starting.
+services:
+  ws-042:
+    build:
+      context: ./endpoints
+    hostname: ws-042
+    init: true
+    networks: [lab]
+
+  srv-db01:
+    build:
+      context: ./endpoints
+    hostname: srv-db01
+    init: true
+    networks: [lab]
+
+networks:
+  lab:
+    internal: true
