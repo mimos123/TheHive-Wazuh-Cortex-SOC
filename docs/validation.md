@@ -15,7 +15,7 @@ Executed on Windows with Python **3.12.10**. Tests operate on synthetic fixtures
 | XML example | Well-formed XML only |
 | Relative documentation links | Checked by pytest |
 
-Pytest 8.3.5 and the stated quality-tool versions were already installed in the available Python environment. A fresh development dependency download could not be tested locally because outbound command-line network access is restricted. CI installs the pinned direct tools into fresh Python 3.10 and 3.12 environments. Its status is available from the [workflow](https://github.com/mimos123/TheHive-Wazuh-Cortex-SOC-Lab/actions/workflows/tests.yml); a configured matrix is not itself evidence of a passing run.
+Pytest 8.3.5 and the stated quality-tool versions were already installed in the available Python environment. A fresh development dependency download could not be tested locally because outbound command-line network access is restricted. CI installs the pinned direct tools into fresh Python 3.10 and 3.12 environments. Its status is available from the [workflow](https://github.com/mimos123/TheHive-Wazuh-Cortex-SOC/actions/workflows/tests.yml); a configured matrix is not itself evidence of a passing run.
 
 ## What the tests cover
 

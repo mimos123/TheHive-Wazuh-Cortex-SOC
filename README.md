@@ -1,7 +1,7 @@
 # SOC Monitoring & Incident Response Lab
 ## Wazuh · TheHive · Cortex
 
-[![Python quality and tests](https://github.com/mimos123/TheHive-Wazuh-Cortex-SOC-Lab/actions/workflows/tests.yml/badge.svg)](https://github.com/mimos123/TheHive-Wazuh-Cortex-SOC-Lab/actions/workflows/tests.yml)
+[![Python quality and tests](https://github.com/mimos123/TheHive-Wazuh-Cortex-SOC/actions/workflows/tests.yml/badge.svg)](https://github.com/mimos123/TheHive-Wazuh-Cortex-SOC/actions/workflows/tests.yml)
 
 A blue-team portfolio project tracing **SSH password guessing** and **suspicious Linux privilege changes** from endpoint events through SIEM correlation, case investigation, and analyst-approved response.
 
@@ -60,8 +60,8 @@ The original instructor materials are not redistributed. The supplied ZIP and ex
 Install Python 3.10 or newer and Git, then:
 
 ```bash
-git clone https://github.com/mimos123/TheHive-Wazuh-Cortex-SOC-Lab.git
-cd TheHive-Wazuh-Cortex-SOC-Lab
+git clone https://github.com/mimos123/TheHive-Wazuh-Cortex-SOC.git
+cd TheHive-Wazuh-Cortex-SOC
 python scripts/preview_thehive_alert.py examples/synthetic_wazuh_ssh_alert.json
 python scripts/preview_thehive_alert.py examples/synthetic_wazuh_privilege_alert.json
 ```
@@ -122,7 +122,7 @@ No genuine screenshots were supplied in the extracted project. None are fabricat
 
 ## Deployment limitations and next steps
 
-The original Compose files, application configuration, integration scripts, analyzer packages, version locks and raw incident evidence are missing. **This repository cannot deploy the full Wazuh–TheHive–Cortex stack.** Docker Compose is installed in the review environment, but there is no project manifest to validate. Follow the [reproduction plan](docs/lab-reproduction.md) for the missing prerequisites.
+The original Compose files, application configuration, integration scripts, analyzer packages, version locks and raw incident evidence are missing. **This repository cannot yet deploy the full Wazuh–TheHive–Cortex stack.** A [new Docker lab deployment plan](docs/docker-lab.md) identifies official upstream stacks, prerequisites and integration work; it has not been deployed or validated. See also the [reproduction plan](docs/lab-reproduction.md).
 
 Lessons from the work: an alert is not a confirmed incident; correlation must bind the same identity and asset; enrichment depends on runner health; containment needs authorization and rollback evidence.
 
