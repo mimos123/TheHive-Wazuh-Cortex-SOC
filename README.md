@@ -122,7 +122,7 @@ No genuine screenshots were supplied in the extracted project. None are fabricat
 
 ## Deployment limitations and next steps
 
-The original lab archive was supplied after the initial audit. Its Compose file, connector and responder were inspected locally; the archive is not redistributed. Compose syntax validation passed, but live startup and integration remain unverified. The archive contains lab credentials and an insecure training configuration, so it needs changes before safe reuse. The independently written [Docker endpoint foundation](deploy/README.md) provides an isolated two-host Compose configuration, but **does not deploy the full SOC stack**. See the [original stack review](docs/lab-reproduction.md) and the [new lab plan](docs/docker-lab.md).
+The original lab archive was supplied after the initial audit. Its Compose file, connector and responder were inspected locally; the archive is not redistributed. Compose syntax validation passed, but live startup and integration remain unverified. The archive contains lab credentials and an insecure training configuration, so it needs changes before safe reuse. The independently written [Docker endpoint foundation](deploy/README.md) provides an isolated two-host Compose configuration and an experimental forwarding client, but **does not deploy the full SOC stack**. See the [original stack review](docs/lab-reproduction.md) and the [new lab plan](docs/docker-lab.md).
 
 Lessons from the work: an alert is not a confirmed incident; correlation must bind the same identity and asset; enrichment depends on runner health; containment needs authorization and rollback evidence.
 
