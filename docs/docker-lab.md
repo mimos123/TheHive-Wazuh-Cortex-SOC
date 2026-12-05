@@ -1,6 +1,6 @@
 # New Docker SOC lab: deployment plan
 
-This is a **new lab plan**, separate from the original academic environment. It has not yet been deployed or integration-tested. The original Compose configuration, Wazuh-to-TheHive connector and response scripts were subsequently supplied for local review; they are not redistributed. See the [original stack review](lab-reproduction.md).
+This is a **new lab plan**, separate from the original academic environment. It has not yet been deployed or integration-tested. The original Compose configuration, Wazuh-to-TheHive connector and response scripts were subsequently supplied; a credential-sanitized copy is now provided in [deploy/full-lab](../deploy/full-lab/README.md). See the [original stack review](lab-reproduction.md).
 
 ## Recommended starting points
 
@@ -33,4 +33,4 @@ Do not claim end-to-end alert delivery until the connector and both services hav
 
 ## Current verification status
 
-Docker Compose is installed in the review environment, but the Docker Engine was unavailable during the initial check. Upstream images have not been pulled, services have not been started, and the integration has not been validated. No new full-stack Compose manifest is provided until the vendor profiles can be checked together and exercised.
+Docker Compose is installed in the review environment, but Docker Engine access was denied to the review session. This separate vendor-based plan has not been deployed or integration-tested. The [sanitized original stack](../deploy/full-lab/README.md) is available separately and has its own training-only limitations.

@@ -2,7 +2,7 @@
 
 ## Scope and provenance
 
-The original `tp5-lab.zip` was supplied by the project owner after the initial audit. It contains the original Compose file, Wazuh configuration and rules, TheHive connector, Cortex responder and endpoint scripts. A local copy is kept under the ignored `private/tp5-lab/` directory; the instructor-provided archive is not redistributed. The original ZIP remains unchanged.
+The original `tp5-lab.zip` was supplied by the project owner after the initial audit. It contains the original Compose file, Wazuh configuration and rules, TheHive connector, Cortex responder and endpoint scripts. The owner's later permission allows a sanitized copy in [deploy/full-lab](../deploy/full-lab/README.md). The original ZIP and the ignored `private/tp5-lab/` copy remain unchanged.
 
 ## What the archive configures
 
@@ -32,4 +32,4 @@ docker compose --env-file .env.example config --quiet
 
 The command does not deploy the stack. Before attempting startup, review and replace the defaults and resolve the risks above. The archive alone does not document every account initialization, agent enrollment or analyzer setup step, so working end-to-end reproduction still requires live validation. Do not commit the original archive, private copy, generated `.env`, certificates, runtime volumes or raw logs.
 
-The [separate new lab plan](docker-lab.md) links to vendor-supported starting points. It is not a replacement for the original source and has not been deployed.
+The sanitized copy has its own [setup instructions](../deploy/full-lab/README.md) and remains untested end to end. The [separate new lab plan](docker-lab.md) links to vendor-supported starting points.

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Lab event 1: repeated SSH logins with wrong passwords from this host to a server.
+# It only produces authentication failures in the server's log (nothing is changed).
+target=${1:-srv-db01}
+for i in $(seq 1 10); do
+  out=$(sshpass -p "wrong-password-$i" ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+        -o LogLevel=ERROR -o ConnectTimeout=5 -o NumberOfPasswordPrompts=1 "dbadmin@$target" true 2>&1)
+  case "$out" in
+    *"Permission denied"*) echo "attempt $i: wrong password, refused by $target" ;;
+    *"timed out"*)         echo "attempt $i: no answer from $target (connection timed out)" ;;
+    "")                    echo "attempt $i: login accepted" ;;
+    *)                     echo "attempt $i: $out" ;;
+  esac
+done

@@ -5,7 +5,7 @@
 
 A blue-team portfolio project tracing **SSH password guessing** and **suspicious Linux privilege changes** from endpoint events through SIEM correlation, case investigation, and analyst-approved response.
 
-**Two clearly separated deliverables:** documentation of my completed academic SOC lab, and a reproducible **offline Python alert-preview utility** added for this portfolio. The utility is tested; the original SOC deployment is not included or revalidated here.
+**Three deliverables:** documentation of my completed academic SOC lab, a credential-sanitized copy of its original Compose stack, and a reproducible **offline Python alert-preview utility** added for this portfolio. The utility is tested; the sanitized stack has not been revalidated end to end.
 
 ## Security problem and contributions
 
@@ -50,10 +50,10 @@ Read the [case studies and investigation workflow](docs/case-studies.md) and [ru
 | Wazuh 4.14.9 | Endpoint monitoring, SIEM, correlation | Version reported by the project owner and supplied notes |
 | TheHive 5.8.1 | Alert and case management | Reported academic environment |
 | Cortex 4.1.0 | Observable analysis | Reported academic environment; final analyzer output absent |
-| Elasticsearch, Docker Compose, Ubuntu | Supporting lab infrastructure | Original lab configuration reviewed locally; not redistributed |
+| Elasticsearch, Docker Compose, Ubuntu | Supporting lab infrastructure | Credential-sanitized lab configuration included; live deployment unverified |
 | Python 3.10+, pytest, Black, Pyflakes | Offline preview and quality checks | Executable portfolio improvement; runtime uses only the standard library |
 
-The original instructor materials are not redistributed. The supplied ZIP and extracted source remain preserved outside the publication directory. See the [initial audit](docs/audit.md) and [evidence boundaries](docs/evidence-and-limitations.md).
+The original lab configuration is included with the owner's stated permission, with credentials removed. The original ZIP and private copy remain unchanged. See the [initial audit](docs/audit.md) and [evidence boundaries](docs/evidence-and-limitations.md).
 
 ## Run the offline demonstration
 
@@ -122,7 +122,7 @@ No genuine screenshots were supplied in the extracted project. None are fabricat
 
 ## Deployment limitations and next steps
 
-The original lab archive was supplied after the initial audit. Its Compose file, connector and responder were inspected locally; the archive is not redistributed. Compose syntax validation passed, but live startup and integration remain unverified. The archive contains lab credentials and an insecure training configuration, so it needs changes before safe reuse. The independently written [Docker endpoint foundation](deploy/README.md) provides an isolated two-host Compose configuration and an experimental forwarding client, but **does not deploy the full SOC stack**. See the [original stack review](docs/lab-reproduction.md) and the [new lab plan](docs/docker-lab.md).
+The original lab archive was supplied after the initial audit. A credential-sanitized copy of its **full training stack** is available in [deploy/full-lab](deploy/full-lab/README.md), including the connector, rules and responder. Its Compose model and credential setup have been checked, but the sanitized copy has **not** been started or tested end to end. It retains privileged containers, disabled Elasticsearch security and other training-only weaknesses; follow its isolation guidance. The separate [endpoint foundation](deploy/README.md) and experimental forwarding client remain available. See the [original stack review](docs/lab-reproduction.md).
 
 Lessons from the work: an alert is not a confirmed incident; correlation must bind the same identity and asset; enrichment depends on runner health; containment needs authorization and rollback evidence.
 

@@ -1,0 +1,7 @@
+#!/bin/bash
+# Lab event 2: an unexpected local account is created and added to the sudo group.
+# Remove it afterwards with:  userdel -r svc-backup
+useradd -m -s /bin/bash svc-backup
+sleep 2   # two separate admin actions, as an operator would type them
+gpasswd -a svc-backup sudo
+id svc-backup

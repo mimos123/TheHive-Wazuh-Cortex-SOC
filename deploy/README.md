@@ -2,7 +2,7 @@
 
 This independently written Compose file defines only two isolated Ubuntu training endpoints, `ws-042` and `srv-db01`. It is an **incomplete deployment**, not a functioning Wazuh–TheHive–Cortex lab. No Wazuh manager, dashboard, indexer, agents, TheHive, Cortex, Elasticsearch, registered alert connector, responder or end-to-end detection is included yet.
 
-No original instructor files are redistributed. Both endpoints use the same Dockerfile, with SSH password authentication and root login disabled. No SSH keys or credentials are included, no host ports are published, the network is internal, and there are no privileged containers, Docker socket mounts or additional Linux capabilities. `labuser` is locked. The containers do not provide a ready-made SSH brute-force scenario; a separate, deliberately configured test account and authorized test procedure would be required.
+This endpoint-only foundation contains no original instructor files. Both endpoints use the same Dockerfile, with SSH password authentication and root login disabled. No SSH keys or credentials are included, no host ports are published, the network is internal, and there are no privileged containers, Docker socket mounts or additional Linux capabilities. `labuser` is locked. The containers do not provide a ready-made SSH brute-force scenario; a separate, deliberately configured test account and authorized test procedure would be required. The separate [original full lab copy](full-lab/README.md) has different behavior and security limitations.
 
 ## Validation and limitations
 

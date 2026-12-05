@@ -1,0 +1,19 @@
+{
+  "name": "Wazuh_FirewallDrop",
+  "version": "1.0",
+  "author": "SOAR course (TP5)",
+  "url": "https://documentation.wazuh.com/4.14/user-manual/api/reference.html#operation/api.controllers.active_response_controller.run_command",
+  "license": "AGPL-V3",
+  "description": "Block an IP address on the Wazuh agent that reported it (firewall-drop active response, Wazuh 4.x API)",
+  "dataTypeList": ["thehive:case_artifact"],
+  "command": "Wazuh_FirewallDrop/wazuh_firewall_drop.pl",
+  "baseConfig": "Wazuh_FirewallDrop",
+  "configurationItems": [
+    {"name": "wazuh_api_url", "description": "Wazuh manager API", "type": "string", "multi": false,
+     "required": true, "defaultValue": "https://wazuh.manager:55000"},
+    {"name": "wazuh_api_user", "description": "Wazuh API user", "type": "string", "multi": false,
+     "required": true, "defaultValue": "wazuh-wui"},
+    {"name": "wazuh_api_password", "description": "Wazuh API password", "type": "string", "multi": false,
+     "required": true}
+  ]
+}

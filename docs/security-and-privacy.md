@@ -8,7 +8,7 @@ Examples use documentation addresses and lab aliases. No credential values were 
 
 ## Code boundaries
 
-The utility reads one local JSON file and prints a preview. There are no HTTP calls, credentials, subprocesses in application code, shell commands or firewall operations. CLI file input is limited to 1 MiB. Duplicate keys and non-finite values are rejected. Errors do not echo file paths or source records.
+The standalone preview utility reads one local JSON file and prints a preview; it makes no HTTP calls or firewall changes. CLI file input is limited to 1 MiB. Duplicate keys and non-finite values are rejected. Errors do not echo file paths or source records. Separately, the experimental forwarding client can make an explicitly configured HTTPS request, and the original full lab includes network integrations and an analyst-invoked firewall responder. See the [full lab security limitations](../deploy/full-lab/README.md).
 
 The preview omits unknown fields and raw logs, but retains selected titles, IDs, account names and valid IPs. **Do not treat it as a privacy scrubber.** It cannot establish that an event is authentic or synthetic. Repository examples are synthetic by construction.
 

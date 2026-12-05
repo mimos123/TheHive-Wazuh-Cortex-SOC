@@ -1,0 +1,35 @@
+<!-- TP5 local rules (ids 100000-120000 are reserved for local rules).
+
+     The SSH scenario uses Wazuh's built-in rules (5760 failed password,
+     5763 repeated failures). This file only adds a correlation rule: two
+     individually low alerts on the same host within five minutes become one
+     high-level alert, which is then forwarded to TheHive (level >= 10). -->
+<group name="local,tp5,">
+
+  <!-- Tuning against duplicate alerts: for the same burst of SSH failures, PAM's rule
+       5551 and sshd's rule 5763 both fire at level 10. Lower 5551 to 8 so that only
+       5763 reaches TheHive; 5551 stays visible in the Wazuh dashboard. -->
+  <rule id="5551" level="8" frequency="8" timeframe="180" overwrite="yes">
+    <if_matched_sid>5503</if_matched_sid>
+    <same_source_ip />
+    <description>PAM: Multiple failed logins in a small period of time.</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failures,pci_dss_10.2.4,pci_dss_10.2.5,pci_dss_11.4,gpg13_7.8,gdpr_IV_35.7.d,gdpr_IV_32.2,hipaa_164.312.b,nist_800_53_AU.14,nist_800_53_AC.7,nist_800_53_SI.4,tsc_CC6.1,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,</group>
+  </rule>
+
+  <!-- 5902: new user added (level 8)  +  2961: user added to group sudo (level 5) -->
+  <rule id="100100" level="12" timeframe="300">
+    <if_sid>2961</if_sid>
+    <if_matched_sid>5902</if_matched_sid>
+    <same_location />
+    <description>New local account created and granted sudo rights on the same host</description>
+    <mitre>
+      <id>T1136.001</id>
+      <id>T1098</id>
+    </mitre>
+    <group>tp5_correlation,</group>
+  </rule>
+
+</group>

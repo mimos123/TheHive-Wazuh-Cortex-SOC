@@ -1,0 +1,8 @@
+#!/bin/bash
+# Is the SSH port of the server reachable from this host? (TCP check only, no login attempt)
+target=${1:-srv-db01}
+if timeout 5 bash -c 'exec 3<>"/dev/tcp/$1/22"' _ "$target" 2>/dev/null; then
+  echo "$target:22 reachable from $(hostname)"
+else
+  echo "$target:22 NOT reachable from $(hostname) (blocked or down)"
+fi
